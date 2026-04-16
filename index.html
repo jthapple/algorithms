@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algoritmos en Redes Sociales — Guía Interna</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #F5C800;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --gray-dark: #1A1A1A;
+    --gray-mid: #2A2A2A;
+    --gray-light: #888888;
+    --white: #F5F0E8;
+    --accent-tiktok: #FF004F;
+    --accent-insta: #E1306C;
+    --accent-x: #1D9BF0;
+    --accent-li: #0A66C2;
+    --accent-yt: #FF0000;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.75;
+    font-size: 16px;
+  }
+
+  /* COVER */
+  .cover {
+    min-height: 100vh;
+    background: var(--yellow);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: 'ALGORITMO';
+    position: absolute;
+    top: -40px;
+    right: -60px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(120px, 18vw, 260px);
+    color: rgba(0,0,0,0.07);
+    letter-spacing: -8px;
+    line-height: 1;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .cover-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--black);
+    margin-bottom: 32px;
+    opacity: 0.6;
+  }
+
+  .cover h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(42px, 7vw, 96px);
+    line-height: 0.95;
+    letter-spacing: -3px;
+    color: var(--black);
+    max-width: 800px;
+  }
+
+  .cover h1 span {
+    display: block;
+    color: var(--black);
+    opacity: 0.35;
+  }
+
+  .cover-meta {
+    margin-top: 64px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    border-top: 1px solid rgba(0,0,0,0.2);
+    padding-top: 32px;
+  }
+
+  .cover-meta p {
+    font-size: 13px;
+    color: var(--black);
+    opacity: 0.55;
+    font-weight: 400;
+  }
+
+  .cover-badge {
+    background: var(--black);
+    color: var(--yellow);
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 2px;
+  }
+
+  /* LAYOUT */
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  /* SECTION HEADER */
+  .section-intro {
+    padding: 120px 60px 80px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(32px, 4.5vw, 62px);
+    line-height: 1;
+    letter-spacing: -2px;
+    color: var(--white);
+    margin-bottom: 32px;
+    max-width: 700px;
+  }
+
+  .section-lead {
+    font-size: 18px;
+    line-height: 1.65;
+    color: rgba(245,240,232,0.65);
+    max-width: 680px;
+    font-weight: 300;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, var(--yellow) 0%, transparent 60%);
+    margin: 0 60px;
+    max-width: 980px;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0.3;
+  }
+
+  /* CONTENT BLOCKS */
+  .content-block {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 60px 80px;
+  }
+
+  .body-text {
+    font-size: 16px;
+    line-height: 1.85;
+    color: rgba(245,240,232,0.72);
+    max-width: 720px;
+    margin-bottom: 24px;
+  }
+
+  .body-text strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    border-left: 3px solid var(--yellow);
+    padding: 28px 36px;
+    background: rgba(245,200,0,0.05);
+    margin: 48px 0;
+    max-width: 720px;
+  }
+
+  .highlight-box p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.85);
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  /* STAT GRID */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin: 48px 0;
+    background: var(--gray-mid);
+  }
+
+  .stat-card {
+    background: var(--gray-dark);
+    padding: 40px 32px;
+  }
+
+  .stat-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 52px;
+    font-weight: 800;
+    color: var(--yellow);
+    line-height: 1;
+    display: block;
+    letter-spacing: -2px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: rgba(245,240,232,0.5);
+    margin-top: 12px;
+    display: block;
+    line-height: 1.5;
+  }
+
+  /* PLATFORM SECTION */
+  .platform-section {
+    margin: 0;
+    padding: 100px 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .platform-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    margin-bottom: 60px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(245,240,232,0.08);
+  }
+
+  .platform-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  .platform-icon.tiktok { background: var(--accent-tiktok); }
+  .platform-icon.instagram { background: var(--accent-insta); }
+  .platform-icon.x { background: var(--accent-x); }
+  .platform-icon.linkedin { background: var(--accent-li); }
+  .platform-icon.youtube { background: var(--accent-yt); }
+
+  .platform-title-group h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(28px, 3.5vw, 48px);
+    letter-spacing: -1.5px;
+    line-height: 1;
+    color: var(--white);
+  }
+
+  .platform-title-group .platform-tagline {
+    font-size: 15px;
+    color: rgba(245,240,232,0.45);
+    margin-top: 12px;
+    font-weight: 300;
+    font-style: italic;
+    max-width: 520px;
+    line-height: 1.6;
+  }
+
+  /* PILLARS */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--gray-mid);
+  }
+
+  .pillar-card {
+    background: var(--gray-dark);
+    padding: 40px 36px;
+  }
+
+  .pillar-card:nth-child(1) { background: #161616; }
+  .pillar-card:nth-child(2) { background: #141414; }
+
+  .pillar-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 16px;
+    opacity: 0.8;
+  }
+
+  .pillar-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+
+  .pillar-body {
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: rgba(245,240,232,0.6);
+    font-weight: 300;
+  }
+
+  .pillar-body strong {
+    color: rgba(245,240,232,0.88);
+    font-weight: 500;
+  }
+
+  /* DARK SEPARATOR SECTION */
+  .dark-strip {
+    background: var(--yellow);
+    padding: 80px 60px;
+    margin: 0;
+  }
+
+  .dark-strip h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--black);
+    margin-bottom: 20px;
+    opacity: 0.55;
+  }
+
+  .dark-strip blockquote {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(22px, 3vw, 36px);
+    font-weight: 700;
+    color: var(--black);
+    max-width: 900px;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+  }
+
+  /* BIG CHAPTER MARKER */
+  .chapter-marker {
+    background: var(--gray-dark);
+    padding: 100px 60px 60px;
+    border-top: 4px solid var(--yellow);
+    position: relative;
+  }
+
+  .chapter-marker::after {
+    content: attr(data-platform);
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(80px, 12vw, 160px);
+    color: rgba(245,240,232,0.04);
+    letter-spacing: -6px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  /* FLOW DIAGRAM */
+  .flow-diagram {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin: 48px 0;
+    background: var(--gray-mid);
+  }
+
+  .flow-step {
+    flex: 1;
+    background: var(--gray-dark);
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+  }
+
+  .flow-step:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--yellow);
+    font-size: 20px;
+    z-index: 2;
+    background: var(--gray-mid);
+    padding: 4px 2px;
+  }
+
+  .flow-step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--yellow);
+    opacity: 0.7;
+  }
+
+  .flow-step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.25;
+  }
+
+  .flow-step-desc {
+    font-size: 13px;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.6;
+  }
+
+  /* CHECKLIST */
+  .checklist {
+    list-style: none;
+    margin: 32px 0;
+    max-width: 680px;
+  }
+
+  .checklist li {
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(245,240,232,0.07);
+    font-size: 15px;
+    color: rgba(245,240,232,0.7);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    line-height: 1.6;
+  }
+
+  .checklist li::before {
+    content: '→';
+    color: var(--yellow);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .checklist li strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  /* FULL-WIDTH BAND */
+  .band {
+    background: var(--gray-dark);
+    padding: 80px 60px;
+    margin: 0;
+  }
+
+  .band-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .cover { padding: 40px; }
+    .section-intro, .content-block, .platform-section { padding-left: 32px; padding-right: 32px; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .stat-grid { grid-template-columns: 1fr; }
+    .flow-diagram { flex-direction: column; }
+    .flow-step:not(:last-child)::after { content: '↓'; right: auto; left: 50%; transform: translateX(-50%); top: auto; bottom: -14px; }
+    .chapter-marker::after { display: none; }
+    .dark-strip, .band { padding: 48px 32px; }
+  }
+
+  @media print {
+    body { background: white; color: black; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-label">#NewThinking Insights — Documento Interno</div>
+  <h1>
+    Entender el
+    <span>Algoritmo</span>
+    para dominarlo.
+  </h1>
+  <div class="cover-meta">
+    <div class="cover-badge">Comunicación Digital</div>
+    <p>Guía interna de actuación en redes sociales · 2025</p>
+  </div>
+</div>
+
+<!-- SECCIÓN 1: QUÉ ES UN ALGORITMO -->
+<div class="section-intro">
+  <span class="section-number">01 — Fundamentos</span>
+  <h2 class="section-title">Qué es un algoritmo</h2>
+  <p class="section-lead">El concepto que lo decide todo, sin que lo veamos.</p>
+</div>
+
+<div class="content-block">
+  <p class="body-text">
+    Un algoritmo es un conjunto de instrucciones y reglas matemáticas que toma decisiones de forma automatizada. En el contexto de las redes sociales, los algoritmos son los sistemas que deciden qué contenido le aparece a cada usuario, en qué orden y con qué frecuencia. No hay un editor humano detrás: es lógica computacional que opera a escala masiva, en tiempo real y de forma personalizada para cada persona.
+  </p>
+  <p class="body-text">
+    Lejos de ser neutrales, los algoritmos responden a los objetivos de cada plataforma: maximizar el tiempo que el usuario pasa en la app, aumentar la interacción y, en última instancia, generar ingresos publicitarios. El contenido no compite en igualdad de condiciones: el algoritmo premia a los que cumplen mejor con sus criterios y penaliza, o simplemente ignora, a los que no los satisfacen.
+  </p>
+
+  <div class="highlight-box">
+    <p>El algoritmo no juzga si un contenido es bueno o malo en términos cualitativos. Juzga si genera comportamiento: clics, tiempo de visualización, comentarios, guardados y compartidos. Nuestra tarea es hacer contenido valioso <em>y</em> que el algoritmo entienda que lo es.</p>
+  </div>
+
+  <p class="body-text">
+    Para las marcas, esto tiene una implicación directa: <strong>crear buen contenido ya no es suficiente si ese contenido no está optimizado para las reglas del sistema que lo distribuye.</strong> Conocer el algoritmo de cada plataforma no es un tecnicismo; es una competencia estratégica fundamental.
+  </p>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECCIÓN 2: FUNCIONAMIENTO GENERAL -->
+<div class="section-intro">
+  <span class="section-number">02 — Mecánica</span>
+  <h2 class="section-title">Cómo funciona en redes sociales</h2>
+  <p class="section-lead">Del grupo de control a la viralización: el ciclo que gobierna la visibilidad.</p>
+</div>
+
+<div class="content-block">
+  <p class="body-text">
+    Cuando publicamos un contenido en redes sociales, la plataforma no lo muestra de golpe a todos nuestros seguidores. Lo envía primero a un <strong>grupo de control reducido</strong>, una pequeña fracción de la audiencia que actúa como test involuntario. En base a cómo reacciona ese grupo, el algoritmo toma su primera decisión: ¿merece este contenido más distribución?
+  </p>
+
+  <!-- FLOW DIAGRAM -->
+  <div class="flow-diagram">
+    <div class="flow-step">
+      <span class="flow-step-num">Paso 01</span>
+      <div class="flow-step-title">Publicación</div>
+      <div class="flow-step-desc">El contenido se sube a la plataforma y queda en espera de evaluación.</div>
+    </div>
+    <div class="flow-step">
+      <span class="flow-step-num">Paso 02</span>
+      <div class="flow-step-title">Grupo de control</div>
+      <div class="flow-step-desc">Se muestra a una pequeña muestra de seguidores y usuarios afines.</div>
+    </div>
+    <div class="flow-step">
+      <span class="flow-step-num">Paso 03</span>
+      <div class="flow-step-title">Medición</div>
+      <div class="flow-step-desc">El algoritmo mide likes, comentarios, guardados, tiempo de visualización y compartidos.</div>
+    </div>
+    <div class="flow-step">
+      <span class="flow-step-num">Paso 04</span>
+      <div class="flow-step-title">Amplificación</div>
+      <div class="flow-step-desc">Si las señales son positivas, el contenido se muestra a audiencias cada vez mayores.</div>
+    </div>
+  </div>
+
+  <p class="body-text">
+    Si la interacción del grupo inicial es alta, el contenido pasa a una segunda ronda de distribución más amplia. Si vuelve a funcionar bien, se amplifica de nuevo, saliendo del círculo de seguidores para llegar al feed de usuarios que no nos conocen. Este es el mecanismo que hace posible la viralización: no es azar, es el algoritmo reconociendo que ese contenido genera el comportamiento que la plataforma quiere fomentar.
+  </p>
+  <p class="body-text">
+    La otra cara de esta moneda también es cierta: <strong>si un contenido no genera interacción en el grupo inicial, el algoritmo lo abandona</strong> y deja de distribuirlo. Muere en silencio, aunque sea un contenido perfectamente elaborado. Por eso la fase de lanzamiento de cualquier publicación —las primeras horas— es crítica.
+  </p>
+
+  <div class="highlight-box">
+    <p>Un like, un comentario, un compartido o un guardado no son gestos simbólicos: son señales que alimentan al algoritmo y determinan el alcance de un contenido. Del mismo modo, comentar o compartir contenido falso o dañino equivale a amplificarlo activamente.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECCIÓN 3: ALGORITMO Y PREFERENCIAS -->
+<div class="section-intro">
+  <span class="section-number">03 — Contexto</span>
+  <h2 class="section-title">Algoritmo y preferencias de los usuarios</h2>
+  <p class="section-lead">Lo que piden los usuarios es, cada vez más, lo que premia el algoritmo.</p>
+</div>
+
+<div class="content-block">
+  <p class="body-text">
+    Los algoritmos no operan en el vacío: aprenden de los comportamientos de millones de usuarios y los reflejan. Comprender qué consume la gente hoy es también comprender en qué dirección apunta el algoritmo. Los datos del estudio <em>Marcas bajo la tiranía del Algoritmo II</em> (Apple Tree, 2025) sobre hábitos digitales en España revelan tendencias claras que debemos integrar en nuestra estrategia de contenido.
+  </p>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <span class="stat-number">49,5%</span>
+      <span class="stat-label">de los usuarios prefiere contenido de humor. El entretenimiento sigue siendo el motor principal del consumo en redes.</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">+112%</span>
+      <span class="stat-label">de crecimiento en consumo de vídeo largo respecto al año anterior. La profundidad gana terreno al impacto rápido.</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">65,6%</span>
+      <span class="stat-label">busca información antes de comprar en redes sociales como TikTok o Instagram, no en Google.</span>
+    </div>
+  </div>
+
+  <p class="body-text">
+    El vídeo —en cualquiera de sus formatos— domina las preferencias. El vídeo corto vertical (Reels, TikToks, Shorts) sigue liderando, pero el vídeo largo registra un crecimiento espectacular. Esto no significa abandonar el formato corto: significa que las marcas deben <strong>dominar ambos registros y saber cuándo usar cada uno</strong>.
+  </p>
+  <p class="body-text">
+    Otro dato significativo es la fractura generacional. TikTok y X dominan entre los menores de 30, mientras YouTube e Instagram tienen mayor peso a partir de los 31. <strong>No hay una única estrategia válida para todas las audiencias</strong>, y el algoritmo de cada plataforma responde a comunidades y comportamientos distintos.
+  </p>
+  <p class="body-text">
+    Por último, la confianza importa más que nunca. Las marcas y empresas han recuperado posiciones en la percepción de credibilidad, superando a influencers y celebrities. El algoritmo premia el engagement, pero el usuario premia la autenticidad: <strong>las dos lógicas se alinean cuando el contenido es genuinamente útil y honesto</strong>.
+  </p>
+</div>
+
+<!-- DARK STRIP QUOTE -->
+<div class="dark-strip">
+  <h3>Principio clave</h3>
+  <blockquote>El algoritmo premia la visibilidad. El usuario premia la integridad. Nuestro trabajo es hacer que ambas cosas sean lo mismo.</blockquote>
+</div>
+
+<!-- ==================== PLATAFORMAS ==================== -->
+
+<!-- INSTAGRAM -->
+<div class="chapter-marker" data-platform="IG">
+  <div style="max-width:1100px; margin:0 auto;">
+    <span class="section-number">04 — Instagram</span>
+    <h2 class="section-title" style="margin-bottom:0;">Cómo trabajar en favor del algoritmo en Instagram</h2>
+  </div>
+</div>
+
+<div class="platform-section">
+  <div class="platform-header">
+    <div class="platform-icon instagram">📸</div>
+    <div class="platform-title-group">
+      <h2>Instagram</h2>
+      <p class="platform-tagline">La red más valorada por los usuarios en España en 2025. Un ecosistema maduro donde la estética, la consistencia y la conversación son las claves de la distribución.</p>
+    </div>
+  </div>
+
+  <p class="body-text">Entendemos los algoritmos para aprovecharnos de ellos. Instagram ha pasado de ser una plataforma de imágenes a un ecosistema multimedia complejo donde el algoritmo evalúa de forma diferenciada el Feed, los Reels, las Stories y el Explore. Cada superficie tiene su propia lógica, pero hay principios transversales que gobiernan la visibilidad en todas ellas.</p>
+
+  <div class="pillars-grid">
+    <div class="pillar-card">
+      <div class="pillar-num">Factor 01</div>
+      <div class="pillar-title">Relaciones y señales de interés</div>
+      <div class="pillar-body">El algoritmo de Instagram prioriza el contenido de cuentas con las que el usuario ha interactuado recientemente. <strong>Generar conversación activa —comentarios, respuestas a Stories, DMs— es la señal más potente de relevancia.</strong> Un Community Management ágil y personalizado no es solo atención al usuario: es combustible algorítmico.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">Factor 02</div>
+      <div class="pillar-title">Reels: retención y audio</div>
+      <div class="pillar-body">Los Reels son el formato con mayor capacidad de alcance orgánico en Instagram. El algoritmo mide la <strong>tasa de visualización completa y los replays</strong>. El gancho en los primeros 2-3 segundos es decisivo. El uso de audio en tendencia —especialmente en verticales de entretenimiento y lifestyle— puede amplificar significativamente la distribución.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">Factor 03</div>
+      <div class="pillar-title">Consistencia temática y estética</div>
+      <div class="pillar-body">El algoritmo aprende de los perfiles para asignarlos a categorías temáticas y mostrárselos a audiencias afines. <strong>Mantener una línea de contenido coherente —temática, visual y tonal— ayuda al sistema a identificar para quién somos relevantes.</strong> Los cambios bruscos de temática confunden al algoritmo y reducen el alcance.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">Factor 04</div>
+      <div class="pillar-title">Guardados y compartidos en Stories</div>
+      <div class="pillar-body">El algoritmo de Instagram da un peso especial a los <strong>guardados</strong> (señal de valor a largo plazo) y a los <strong>compartidos en Stories</strong> (señal de distribución social). El contenido que la gente quiere conservar o enviar a alguien —tutoriales, infografías, reflexiones— activa estas señales de forma natural.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">Factor 05</div>
+      <div class="pillar-title">Publicación y horarios</div>
+      <div class="pillar-body">La ventana de las primeras horas tras la publicación es crítica. <strong>Publicar cuando la audiencia específica de cada cuenta está más activa maximiza las probabilidades de que el grupo de control inicial interactúe bien</strong>, lo que activa la segunda ronda de distribución. Los insights de cada perfil son la referencia para definir esos momentos.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">Factor 06</div>
+      <div class="pillar-title">Texto, hashtags y ALT</div>
+      <div class="pillar-body">Instagram indexa el texto de los pies de foto, los hashtags y el texto alternativo de las imágenes. <strong>Usar hashtags mixtos</strong> —grandes, de nicho y de marca— sigue siendo una táctica válida para ampliar la distribución en el Explore. Describir las imágenes con texto ALT mejora también la accesibilidad y la indexación del contenido.</div>
+    </div>
+  </div>
+</div>
+
+<!-- TIKTOK -->
+<div class="chapter-marker" data-platform="TT">
+  <div style="max-width:1100px; margin:0 auto;">
+    <span class="section-number">05 — TikTok</span>
+    <h2 class="section-title" style="margin-bottom:0;">Cómo trabajar en favor del algoritmo en TikTok</h2>
+  </div>
+</div>
+
+<div class="platform-section">
+  <div class="platform-header">
+    <div class="platform-icon tiktok">▶</div>
+    <div class="platform-title-group">
+      <h2>TikTok</h2>
+      <p class="platform-tagline">Nuevo motor de búsqueda y descubrimiento. El algoritmo más democrático de todas las redes: cualquier cuenta puede viralizar si el contenido conecta.</p>
+    </div>
+  </div>
+
+  <p class="body-text">Entendemos los algoritmos para aprovecharnos de ellos. Si TikTok es un nuevo motor de búsqueda y descubrimiento, optimizar la visibilidad es vital. Tanto dentro de la plataforma como en Google, que también indexa sus contenidos. Ya no basta con crear contenido viral y efímero; ahora debemos alinearlo también con esa intención de búsqueda y criterios de clasificación algorítmica. Nos centramos en los factores clave que determinan qué vídeos aparecen en la sección "Para ti" y en los resultados de búsqueda, considerando además su impacto en el SEO externo.</p>
+
+  <div class="pillars-grid">
+    <div class="pillar-card">
+      <div class="pillar-num">Factor 01</div>
+      <div class="pillar-title">Interacción y valor para el usuario</div>
+      <div class="pillar-body">El algoritmo prioriza el contenido que genera <strong>engagement real: visualizaciones completas, replays, comentarios, compartidos y favoritos.</strong> La conversación que generamos, impulsada con CTAs claros y un Community Management activo, es una señal directa de relevancia para TikTok.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">Factor 02</div>
+      <div class="pillar-title">Gancho inicial y retención</div>
+      <div class="pillar-body"><strong>Los primeros 3 segundos son decisivos.</strong> Un inicio fuerte mejora la retención, y esta es uno de los factores más potentes del algoritmo tanto para TikTok como para que Google posicione la pieza como contenido valioso. Las entradillas largas son enemigas de esto.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">Factor 03</div>
+      <div class="pillar-title">Consistencia en el perfil</div>
+      <div class="pillar-body">Publicar de forma regular y mantener una <strong>línea temática coherente</strong> ayuda al algoritmo a entender quiénes somos, qué aportamos y a quién debe mostrarnos. La consistencia construye autoridad, mejora el rendimiento y aumenta la visibilidad.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">Factor 04</div>
+      <div class="pillar-title">Optimización semántica</div>
+      <div class="pillar-body">TikTok indexa todo, especialmente <strong>palabras clave dichas en voz alta.</strong> Usamos descripciones informativas, keywords habladas, subtítulos, hashtags equilibrados (generales, de nicho y corporativos) y referencias locales, teniendo en cuenta el contenido por países.</div>
+    </div>
+  </div>
+</div>
+
+<!-- X (TWITTER) -->
+<div class="chapter-marker" data-platform="X">
+  <div style="max-width:1100px; margin:0 auto;">
+    <span class="section-number">06 — X (Twitter)</span>
+    <h2 class="section-title" style="margin-bottom:0;">Cómo trabajar en favor del algoritmo en X</h2>
+  </div>
+</div>
+
+<div class="platform-section">
+  <div class="platform-header">
+    <div class="platform-icon x">✕</div>
+    <div class="platform-title-group">
+      <h2>X (Twitter)</h2>
+      <p class="platform-tagline">La plataforma del tiempo real y la actualidad. El algoritmo premia la rapidez, la conversación y la capacidad de generar debate en el momento justo.</p>
+    </div>
+  </div>
+
+  <p class="body-text">Entendemos los algoritmos para aprovecharnos de ellos. X ha transformado su modelo de distribución con la introducción de un feed algorítmico que convive con el cronológico. El algoritmo de "Para ti" premia especialmente la conversación, la interacción entre cuentas y la relevancia temática en tiempo real. Para las marcas que quieran ser visibles más allá de sus seguidores, dominar estos factores es esencial.</p>
+
+  <div class="pillars-grid">
+    <div class="pillar-card">
+      <div class="pillar-num">Factor 01</div>
+      <div class="pillar-title">Respuestas y conversación</div>
+      <div class="pillar-body">X premia especialmente los <strong>replies y las cadenas de conversación.</strong> Un tuit que genera debate activo —respuestas, citaciones, réplicas— recibe un impulso algorítmico significativamente mayor que uno con muchos likes pero poca conversación. Publicar con preguntas o posicionamientos claros activa este mecanismo.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">Factor 02</div>
+      <div class="pillar-title">Actualidad y tiempo real</div>
+      <div class="pillar-body">El algoritmo de X favorece el contenido relacionado con temas en tendencia. <strong>Conectar la comunicación de marca con conversaciones relevantes del momento</strong> —sin forzarlo— aumenta la probabilidad de aparecer en los feeds de usuarios que no nos siguen. La velocidad de reacción es una ventaja competitiva real.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">Factor 03</div>
+      <div class="pillar-title">Engagement de cuentas relevantes</div>
+      <div class="pillar-body">X pondera el <strong>peso de quién interactúa</strong> con el contenido. Un RT o reply de una cuenta con alta credibilidad y engagement propio amplifica el alcance de forma desproporcionada. Identificar y cultivar relaciones con perfiles clave del sector es una táctica válida para ganar visibilidad algorítmica.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">Factor 04</div>
+      <div class="pillar-title">Formatos y duración</div>
+      <div class="pillar-body">Los posts largos (con X Premium), los hilos bien construidos y el <strong>vídeo nativo</strong> tienen mayor alcance que los enlaces externos, que el algoritmo tiende a penalizar. Estructurar la información como contenido nativo de la plataforma —en lugar de redirigir fuera— es clave para la distribución orgánica.</div>
+    </div>
+  </div>
+</div>
+
+<!-- LINKEDIN -->
+<div class="chapter-marker" data-platform="LI">
+  <div style="max-width:1100px; margin:0 auto;">
+    <span class="section-number">07 — LinkedIn</span>
+    <h2 class="section-title" style="margin-bottom:0;">Cómo trabajar en favor del algoritmo en LinkedIn</h2>
+  </div>
+</div>
+
+<div class="platform-section">
+  <div class="platform-header">
+    <div class="platform-icon linkedin">in</div>
+    <div class="platform-title-group">
+      <h2>LinkedIn</h2>
+      <p class="platform-tagline">La red del criterio profesional y la reputación sectorial. El algoritmo favorece el conocimiento, la experiencia genuina y las conversaciones entre personas, no solo entre marcas.</p>
+    </div>
+  </div>
+
+  <p class="body-text">Entendemos los algoritmos para aprovecharnos de ellos. LinkedIn opera con una lógica diferente al resto de plataformas: aquí la autoridad y la credibilidad del emisor pesan tanto como el contenido en sí. El algoritmo evalúa la calidad de las interacciones, la relevancia sectorial y la tasa de completado de lectura. La cantidad de publicaciones importa menos que en otras redes; la profundidad y la utilidad real, mucho más.</p>
+
+  <div class="pillars-grid">
+    <div class="pillar-card">
+      <div class="pillar-num">Factor 01</div>
+      <div class="pillar-title">Comentarios extensos y debate profesional</div>
+      <div class="pillar-body">En LinkedIn, <strong>los comentarios valen más que los likes.</strong> El algoritmo interpreta un comentario largo y argumentado como una señal de alto valor. Publicar contenido que invite a compartir experiencias o posicionamientos profesionales activa este tipo de interacción de forma natural.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">Factor 02</div>
+      <div class="pillar-title">El "ver más" como palanca</div>
+      <div class="pillar-body">El algoritmo de LinkedIn mide si los usuarios hacen clic en <strong>"ver más"</strong> para expandir el texto. Comenzar el post con una frase potente o una pregunta que genere curiosidad —antes del corte— es esencial para maximizar la visibilidad. El gancho inicial aquí es textual, no visual.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">Factor 03</div>
+      <div class="pillar-title">Contenido nativo y sin salir de la red</div>
+      <div class="pillar-body">LinkedIn penaliza algorítmicamente los posts que incluyen <strong>enlaces externos</strong> en el cuerpo del texto, porque redirigen al usuario fuera de la plataforma. Los documentos nativos (carruseles PDF), vídeos subidos directamente y artículos publicados en LinkedIn tienen mayor alcance orgánico.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">Factor 04</div>
+      <div class="pillar-title">Autoridad del perfil y de la empresa</div>
+      <div class="pillar-body">El algoritmo pondera la <strong>relevancia y actividad del perfil que publica.</strong> Los perfiles personales de empleados, directivos o portavoces con alta actividad y red sólida tienen mayor alcance que las páginas de empresa. Una estrategia de employee advocacy bien articulada multiplica la visibilidad orgánica del contenido corporativo.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">Factor 05</div>
+      <div class="pillar-title">Frecuencia y constancia</div>
+      <div class="pillar-body">A diferencia de otras redes, en LinkedIn <strong>publicar demasiado puede penalizar</strong>. El algoritmo favorece una frecuencia moderada pero constante —entre 3 y 5 veces por semana para perfiles activos— con contenido de alta utilidad. La calidad sobre la cantidad es aquí más cierta que en ninguna otra plataforma.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">Factor 06</div>
+      <div class="pillar-title">Primeras interacciones: el grupo de control</div>
+      <div class="pillar-body">Como en el resto de plataformas, <strong>las primeras horas son decisivas.</strong> En LinkedIn, las interacciones de la red de primer grado del autor son las que activan la segunda ronda de distribución. Notificar a colegas estratégicos para que interactúen rápido con el post —con comentarios, no solo likes— es una práctica legítima y eficaz.</div>
+    </div>
+  </div>
+</div>
+
+<!-- YOUTUBE -->
+<div class="chapter-marker" data-platform="YT">
+  <div style="max-width:1100px; margin:0 auto;">
+    <span class="section-number">08 — YouTube</span>
+    <h2 class="section-title" style="margin-bottom:0;">Cómo trabajar en favor del algoritmo en YouTube</h2>
+  </div>
+</div>
+
+<div class="platform-section">
+  <div class="platform-header">
+    <div class="platform-icon youtube">▶</div>
+    <div class="platform-title-group">
+      <h2>YouTube</h2>
+      <p class="platform-tagline">La primera fuente de información para estar al día en España. El algoritmo más orientado al valor a largo plazo: premia canales con historial sólido y vídeos que se ven hasta el final.</p>
+    </div>
+  </div>
+
+  <p class="body-text">Entendemos los algoritmos para aprovecharnos de ellos. YouTube es, según los datos, la plataforma principal donde los usuarios van a informarse e incluso la utilizan como buscador alternativo. El algoritmo de YouTube tiene dos objetivos claros: maximizar el tiempo de visualización en la plataforma y recomendar el contenido más relevante para cada usuario. Para las marcas, YouTube exige una inversión mayor que otras redes, pero ofrece a cambio un alcance sostenido en el tiempo y una capacidad de posicionamiento que ningún otro formato iguala.</p>
+
+  <div class="pillars-grid">
+    <div class="pillar-card">
+      <div class="pillar-num">Factor 01</div>
+      <div class="pillar-title">CTR del thumbnail y el título</div>
+      <div class="pillar-body">Antes de que el algoritmo pueda medir la retención, el vídeo tiene que ser clicado. El <strong>Click-Through Rate (CTR)</strong> —la proporción de personas que ven la miniatura y hacen clic— es la primera señal que evalúa el sistema. Thumbnails con alta carga visual, expresivos y temáticamente claros, combinados con títulos directos y con la keyword principal, son la puerta de entrada al resto del rendimiento algorítmico.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">Factor 02</div>
+      <div class="pillar-title">Retención y visualización completa</div>
+      <div class="pillar-body">El factor más determinante del algoritmo de YouTube es el <strong>tiempo de visualización y la tasa de retención</strong>: qué porcentaje del vídeo ve el usuario antes de abandonarlo. Mantener una curva de retención alta —con buen ritmo de edición, información útil y sin relleno— es la métrica que más directamente impulsa la recomendación algorítmica.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">Factor 03</div>
+      <div class="pillar-title">SEO interno: título, descripción y capítulos</div>
+      <div class="pillar-body">YouTube es el segundo buscador del mundo. <strong>Optimizar el título con la keyword principal, escribir descripciones extensas y estructuradas, y añadir marcadores de capítulos</strong> mejora tanto el posicionamiento interno como la indexación en Google. El primer párrafo de la descripción es especialmente relevante para el buscador.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">Factor 04</div>
+      <div class="pillar-title">Interacción y señales de comunidad</div>
+      <div class="pillar-body">Los likes, comentarios y suscripciones son señales secundarias pero relevantes. <strong>Incitar activamente a la audiencia —con CTAs verbales y en pantalla— a dar like, comentar y suscribirse</strong> en momentos estratégicos del vídeo incrementa estas señales. Responder a los comentarios también favorece la visibilidad del vídeo en el algoritmo.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">Factor 05</div>
+      <div class="pillar-title">Consistencia y frecuencia de publicación</div>
+      <div class="pillar-body">El algoritmo de YouTube favorece los canales con <strong>publicaciones regulares y predecibles.</strong> Una cadencia estable —aunque sea de un vídeo semanal o quincenal— construye hábito de consumo en la audiencia y mantiene el canal activo a ojos del sistema. La constancia a largo plazo es más poderosa que la intensidad puntual.</div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-num">Factor 06</div>
+      <div class="pillar-title">Playlists y sesiones de visualización</div>
+      <div class="pillar-body">Organizar el contenido en <strong>playlists temáticas</strong> es una táctica poderosa porque favorece que el usuario continúe viendo vídeos del mismo canal tras terminar uno. El tiempo total de sesión que genera un canal es una señal muy valorada por el algoritmo, que premia a quienes consiguen que la gente se quede más tiempo.</div>
+    </div>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<div class="dark-strip" style="background: var(--black); border-top: 4px solid var(--yellow);">
+  <div style="max-width:900px; margin:0 auto;">
+    <h3 style="color: var(--yellow); opacity:1;">Para recordar siempre</h3>
+    <blockquote style="color: var(--white);">El algoritmo cambia. Los principios no: crea contenido que aporte valor real, hazlo de forma consistente, y optimízalo para que el sistema lo entienda. Esa es la única estrategia que funciona a largo plazo.</blockquote>
+    <div style="margin-top:48px; display:flex; gap:40px; flex-wrap:wrap; border-top:1px solid rgba(245,240,232,0.1); padding-top:40px;">
+      <div>
+        <div style="font-family:'Syne',sans-serif; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--yellow); margin-bottom:8px;">Fuentes</div>
+        <p style="font-size:13px; color:rgba(245,240,232,0.45); line-height:1.7;">Marcas bajo la tiranía del Algoritmo II<br>Apple Tree, 2025 · N=1.046 · España</p>
+      </div>
+      <div>
+        <div style="font-family:'Syne',sans-serif; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--yellow); margin-bottom:8px;">Tipo de documento</div>
+        <p style="font-size:13px; color:rgba(245,240,232,0.45); line-height:1.7;">Guía interna de actuación<br>Comunicación Digital · 2025</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
